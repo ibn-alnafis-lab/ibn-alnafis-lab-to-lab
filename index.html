@@ -3,7 +3,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-Jm5+zucSh3o55tV5g0/YSDVcQKjIHK4Aa5+eFqz2qrg=' 'sha256-eqzNS5BsIX1Pucir2IfOcwe3S2DLUNqYpISq0lHNroU=' 'sha256-qED+RlKXfSF4ZD2vG+Eg0BGJiacwOX8/y/rMLG6hm3M=' 'sha256-88evrgXa2U1h683dz3GUyvnYrhcpHpgxoHRfnOrqhKA=' 'sha256-TktYGtmaIC58Duyr/gayH5OQImdSQjuJuLj2Q3JAS1M=' 'sha256-9TAcnEfJiFFNlBazae7jEs7kPBdrTsS0n5fzAi4yyVg=' 'sha256-KBtwu31m8sbUa/NPjuyJ0ttThXxWR7jXHevGAVJn1BQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-Jm5+zucSh3o55tV5g0/YSDVcQKjIHK4Aa5+eFqz2qrg=' 'sha256-eqzNS5BsIX1Pucir2IfOcwe3S2DLUNqYpISq0lHNroU=' 'sha256-qED+RlKXfSF4ZD2vG+Eg0BGJiacwOX8/y/rMLG6hm3M=' 'sha256-88evrgXa2U1h683dz3GUyvnYrhcpHpgxoHRfnOrqhKA=' 'sha256-l4PGXUSQeTykv7mjh/eQpIdUuTj4TnF3e+5tBd+O3Aw=' 'sha256-9TAcnEfJiFFNlBazae7jEs7kPBdrTsS0n5fzAi4yyVg=' 'sha256-KBtwu31m8sbUa/NPjuyJ0ttThXxWR7jXHevGAVJn1BQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -2081,6 +2081,204 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
   #testsGrid .add-test-btn{padding:6px 10px;white-space:nowrap}
   @media(max-width:420px){#testsGrid .test-item{gap:7px;padding:10px}#testsGrid .test-action{gap:5px}#testsGrid .test-price{font-size:.78rem}#testsGrid .add-test-btn{font-size:.75rem;padding:5px 7px}}
 </style>
+
+<style id="reference-card-layout-v1">
+/* Reference card layout: Right column (Title, Code + Time pills, Category) | Left column (Price pill, + إضافة button, تفاصيل العينة button) */
+#tests #testsGrid.tests-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)) !important;
+  gap: 14px !important;
+}
+
+#tests #testsGrid .test-item {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 132px !important;
+  grid-template-rows: auto auto auto !important;
+  grid-template-areas:
+    "title price"
+    "meta add"
+    "cat details" !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 8px !important;
+  padding: 15px 16px !important;
+  border-radius: 22px !important;
+  background: #ffffff !important;
+  border: 1.5px solid #dce6ee !important;
+  border-right: 6px solid #287eaf !important;
+  box-shadow: 0 4px 14px rgba(23, 55, 83, 0.06) !important;
+  min-height: 0 !important;
+}
+
+/* Category right-border accents */
+#tests #testsGrid .test-item[data-test-cat="أمراض الدم"] { border-right-color: #b66c4b !important; }
+#tests #testsGrid .test-item[data-test-cat="الالتهابات"] { border-right-color: #d97706 !important; }
+#tests #testsGrid .test-item[data-test-cat="السكر والإنسولين"] { border-right-color: #0284c7 !important; }
+#tests #testsGrid .test-item[data-test-cat="الكلى والبول"] { border-right-color: #4381c3 !important; }
+#tests #testsGrid .test-item[data-test-cat="وظائف الكبد"] { border-right-color: #c89532 !important; }
+#tests #testsGrid .test-item[data-test-cat="الدهون"] { border-right-color: #d97706 !important; }
+#tests #testsGrid .test-item[data-test-cat="الحديد"] { border-right-color: #9a3412 !important; }
+#tests #testsGrid .test-item[data-test-cat="الأملاح والمعادن والفيتامينات"] { border-right-color: #d58a2a !important; }
+#tests #testsGrid .test-item[data-test-cat="التخثر"] { border-right-color: #d34470 !important; }
+#tests #testsGrid .test-item[data-test-cat="القلب"] { border-right-color: #e11d48 !important; }
+#tests #testsGrid .test-item[data-test-cat="الغدة الدرقية وجار الدرقية"] { border-right-color: #8756c8 !important; }
+#tests #testsGrid .test-item[data-test-cat="الهرمونات"] { border-right-color: #7c3aed !important; }
+#tests #testsGrid .test-item[data-test-cat="المناعة والروماتيزم"] { border-right-color: #218d9c !important; }
+#tests #testsGrid .test-item[data-test-cat="الجهاز الهضمي والبراز"] { border-right-color: #0d9488 !important; }
+#tests #testsGrid .test-item[data-test-cat="الفيروسات والعدوى"] { border-right-color: #0891b2 !important; }
+#tests #testsGrid .test-item[data-test-cat="دلالات الأورام"] { border-right-color: #7e963e !important; }
+
+#tests #testsGrid .test-item.selected {
+  background: #f0f8ff !important;
+  border-color: #7dd3fc !important;
+  box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.14) !important;
+}
+
+/* Flatten .test-info and .test-action so their children participate directly in the 2-column grid */
+#tests #testsGrid .test-info,
+#tests #testsGrid .test-action {
+  display: contents !important;
+}
+
+/* Right side (Column 1) */
+#tests #testsGrid .test-info h4 {
+  grid-area: title !important;
+  margin: 0 !important;
+  font-size: 1.02rem !important;
+  font-weight: 900 !important;
+  color: #102f4c !important;
+  line-height: 1.45 !important;
+  text-align: right !important;
+}
+
+#tests #testsGrid .test-meta-pills {
+  grid-area: meta !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#tests #testsGrid .test-code {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #eef4f8 !important;
+  color: #17496e !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  direction: ltr !important;
+}
+
+#tests #testsGrid .test-time {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #eaf8f6 !important;
+  color: #0f766e !important;
+  border: 1px solid #cceee8 !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  margin: 0 !important;
+}
+
+#tests #testsGrid .test-cat-tag {
+  grid-area: cat !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+
+/* Left side (Column 2) - uniform full-width stacked pills */
+#tests #testsGrid .test-price {
+  grid-area: price !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #dff6ee !important;
+  border: 1px solid #a7e4d0 !important;
+  color: #075e50 !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+  text-align: center !important;
+  min-height: 36px !important;
+}
+
+#tests #testsGrid .add-test-btn {
+  grid-area: add !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: 1.5px solid #2b547e !important;
+  color: #173f67 !important;
+  font-size: 0.88rem !important;
+  font-weight: 900 !important;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+  min-height: 38px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+#tests #testsGrid .add-test-btn:hover {
+  background: #f0f7ff !important;
+}
+
+#tests #testsGrid .test-item.selected .add-test-btn {
+  background: #145a96 !important;
+  border-color: #145a96 !important;
+  color: #ffffff !important;
+}
+
+#tests #testsGrid .test-info-btn {
+  grid-area: details !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: #f4f9fc !important;
+  border: 1px solid #cde0ec !important;
+  color: #275878 !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  padding: 6px 8px !important;
+  border-radius: 999px !important;
+  min-height: 35px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+#tests #testsGrid .test-info-btn:hover {
+  background: #e4f1f8 !important;
+}
+
+@media (max-width: 600px) {
+  #tests #testsGrid.tests-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #tests #testsGrid .test-item {
+    grid-template-columns: minmax(0, 1fr) 124px !important;
+    padding: 14px !important;
+  }
+  #tests #testsGrid .test-info h4 {
+    font-size: 0.98rem !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -3287,12 +3485,34 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
       var cat=categoryById[id]||'فحوصات أخرى';
       card.setAttribute('data-test-cat',cat);
       var h=card.querySelector('h4');
-      var code=(h?h.textContent:'')+' '+(card.querySelector('.test-code')||{}).textContent;
-      card.setAttribute('data-test-search',code+' '+cat+' '+(card.querySelector('.test-cat-tag')||{}).textContent);
+      var codeEl=card.querySelector('.test-code');
+      var timeEl=card.querySelector('.test-time');
+      var catTagEl=card.querySelector('.test-cat-tag');
+      var rawSample=catTagEl?catTagEl.textContent.trim():'';
+      card.setAttribute('data-sample',rawSample);
+      var fullTitle=h?h.textContent.trim():'';
+      var mTitle=fullTitle.match(/^\(([^)]+)\)\s*(.+)$/);
+      if(mTitle && h && codeEl){
+        codeEl.textContent=mTitle[1].trim();
+        h.textContent=mTitle[2].trim();
+      }
+      if(catTagEl){
+        catTagEl.textContent=cat;
+      }
+      var infoBox=card.querySelector('.test-info');
+      if(infoBox && codeEl && timeEl && !card.querySelector('.test-meta-pills')){
+        var pills=document.createElement('div');
+        pills.className='test-meta-pills';
+        pills.appendChild(codeEl);
+        pills.appendChild(timeEl);
+        infoBox.insertBefore(pills, catTagEl || null);
+      }
+      var searchStr=fullTitle+' '+(codeEl?codeEl.textContent:'')+' '+cat+' '+rawSample;
+      card.setAttribute('data-test-search',searchStr);
       // Replace the older generic info button with one that shows the specimen facts already listed.
       var old=card.querySelector('.test-info-btn'); if(old)old.remove();
       var info=document.createElement('button'); info.type='button'; info.className='test-info-btn';
-      info.textContent='تفاصيل العينة والمدة'; info.setAttribute('data-test-details',String(id));
+      info.textContent='ⓘ تفاصيل العينة'; info.setAttribute('data-test-details',String(id));
       card.appendChild(info);
     });
 
@@ -3335,7 +3555,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
     function showDetails(id){
       var card=document.getElementById('test-card-'+id);if(!card)return;
       var title=card.querySelector('h4')?card.querySelector('h4').textContent.trim():'الفحص';
-      var sample=card.querySelector('.test-cat-tag')?card.querySelector('.test-cat-tag').textContent.trim():'';
+      var sample=card.getAttribute('data-sample')||(card.querySelector('.test-cat-tag')?card.querySelector('.test-cat-tag').textContent.trim():'');
       var time=card.querySelector('.test-time')?card.querySelector('.test-time').textContent.replace('⏱','').trim():'';
       var price=card.querySelector('.test-price')?card.querySelector('.test-price').textContent.trim():'';
       var body=document.getElementById('labTestDetailsBody');body.innerHTML='';
