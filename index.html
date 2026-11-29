@@ -3388,7 +3388,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
   }
   inp.addEventListener('input',apply);
   grid.querySelectorAll('.pkg-card').forEach(function(card){
-   card.addEventListener('click',function(e){if(e.target.closest('button'))return;card.classList.toggle('pkg-expanded');});
    card.setAttribute('aria-expanded','false');
   });
   grid.querySelectorAll('.pkg-card').forEach(function(card){var observer=new MutationObserver(function(){card.setAttribute('aria-expanded',card.classList.contains('pkg-expanded')?'true':'false');});observer.observe(card,{attributes:true,attributeFilter:['class']});});
@@ -3869,7 +3868,9 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
 
 <style id="lab-catalog-navigation-fix">
   #packagesGrid .pkg-card .pkg-list { display:none !important; margin:10px 0 0 !important; padding:10px 28px 10px 10px !important; border-top:1px solid #dbe8f0 !important; line-height:1.85 !important; }
-  #packagesGrid .pkg-card.pkg-expanded .pkg-list { display:block !important; }
+  #packagesGrid .pkg-card.pkg-expanded .pkg-list { display:block !important; visibility:visible !important; opacity:1 !important; height:auto !important; overflow:visible !important; }
+  #packagesGrid .pkg-card.pkg-expanded .pkg-list li { display:list-item !important; visibility:visible !important; }
+  #packagesGrid .pkg-card .pkg-count-badge { display:inline-flex !important; }
   #packagesGrid .pkg-card.pkg-expanded { border-color:#8bbbd4 !important; }
   #packagesGrid .pkg-card .pkg-count-badge { display:inline-flex !important; align-items:center; margin:7px 0 0; padding:4px 9px; border-radius:999px; background:#edf6fb; color:#285b78; font-size:11px; font-weight:800; }
   .catalog-reset-btn { border:1px solid #9bbfd8; background:#eef7fb; color:#174e70; border-radius:12px; padding:10px 14px; min-height:42px; font-weight:800; cursor:pointer; }
@@ -3897,11 +3898,23 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(17,132,157,.35)!impo
       4:[45,46,47,48],
       5:[10,11],
       6:[86,87,88],
-      7:[30,31,32,33,34,35,36,37,38,39],
+      7:[30,31,32,33,34,35],
       8:[40,41,42,43,44],
       9:[66,67,68,70],
       10:[17,18,19]
     };
+    // Ensure package cards expand reliably on mouse and touch; action buttons remain independent.
+    pkgGridSafe();
+    function pkgGridSafe(){
+      var grid=document.getElementById('packagesGrid'); if(!grid || grid.dataset.expandFix==='1') return;
+      grid.dataset.expandFix='1';
+      grid.addEventListener('click',function(ev){
+        var card=ev.target.closest && ev.target.closest('.pkg-card');
+        if(!card || ev.target.closest('button')) return;
+        card.classList.toggle('pkg-expanded');
+      });
+    }
+
     var catalog=window.__labCatalogData||{};
     var testData=catalog.tests||[];
     var packageData=catalog.packages||[];
